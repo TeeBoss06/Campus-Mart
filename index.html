@@ -1,389 +1,463 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="css.css">
-</head>
-<body>
-    <header class="site-header">
-        <div class="header-main page-width">
-          <a class="brand" href="index.html">
-            <img src="assets/images/logo.png" alt="Campus Mart logo">
-            <span>
-              <strong>CAMPUS MART</strong>
-              <small>Your campus, your marketplace.</small>
-            </span>
-          </a>
-      
-          <form class="search" id="searchForm">
-            <input
-              id="searchInput"
-              type="search"
-              placeholder="Search products..."
-              aria-label="Search products"
-            >
-            <button type="submit">Search</button>
-          </form>
-        </div>
-      
-        <nav class="main-nav" aria-label="Main navigation">
-          <div class="page-width nav-inner">
-            <a class="active" href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="products.html">Products</a>
-            <a href="cart.html">Cart</a>
-          </div>
-        </nav>
-      </header>
-      <main class="container" id="products">
 
-        <section class="category">
-          <h2>School &amp; Stationery Supplies</h2>
-          <div class="products">
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/notebooks-jotters.jpg" alt="Notebooks and jotters" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Notebooks and jotters</h3>
-                <p class="price">#2,500</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/pens-pencils.jpg" alt="Pens and pencils" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Pens and pencils</h3>
-                <p class="price">#1,500</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/highlighters-markers.jpg" alt="Highlighters and markers" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Highlighters and markers</h3>
-                <p class="price">#1000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/files-folders.jpg" alt="Files and folders" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Files and folders</h3>
-                <p class="price">#500</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/calculators.jpg" alt="Calculators" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Calculators</h3>
-                <p class="price">#9,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-        </section>
-      
-        <section class="category">
-          <h2>Electronics &amp; Tech Accessories</h2>
-          <div class="products">
-            <div class="product-card">
-              <div class="product-image">
-                <img src="e0edd2e98c31355a9ec8dd109f88872d.jpg" alt="Earphones and headphones" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Earphones and headphones</h3>
-                <p class="price">#1200</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="60c2ebeb0d45b50b57a2576b25b45949.jpg" alt="Power banks" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Power banks</h3>
-                <p class="price">#50,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="5f0c619f8e7cbb67d534504aa2120b7b.jpg" alt="Phone chargers" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Phone chargers</h3>
-                <p class="price">#6,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="5f0c619f8e7cbb67d534504aa2120b7b.jpg" alt="USB flash drives" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>USB flash drives</h3>
-                <p class="price">#20,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="cea3599254fdfa8c9f8a2c2f495356b7.jpg" alt="Extension boxes" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Extension boxes</h3>
-                <p class="price">#15,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-        </section>
-      
-        <section class="category">
-          <h2>Personal Care &amp; Hygiene</h2>
-          <div class="products">
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/toothpaste-toothbrushes.jpg" alt="Toothpaste and toothbrushes" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Toothpaste and toothbrushes</h3>
-                <p class="price">#2,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/soap-body-wash.jpg" alt="Bathing soaps and body wash" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Bathing soaps and body wash</h3>
-                <p class="price">#2,400</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/body-lotions.jpg" alt="Body lotions" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Body lotions</h3>
-                <p class="price">#4,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/deodorants.jpg" alt="Deodorants" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Deodorants</h3>
-                <p class="price">#5,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/sanitary-products.jpg" alt="Sanitary products" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Sanitary products</h3>
-                <p class="price">#6,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-        </section>
-      
-        <section class="category">
-          <h2>Hostel &amp; Room Essentials</h2>
-          <div class="products">
-            <div class="product-card">
-              <div class="product-image">
-                <img src="bad24217fc76b763c1601da9ee86fc54.jpg" alt="Bedsheets and pillowcases" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Bedsheets and pillowcases</h3>
-                <p class="price">#13,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="a42f41fcdccc27393cb8c127a57cb9e6.jpg" alt="Pillows" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Pillows</h3>
-                <p class="price">#4,500</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="858e0a6a8a402740af24e5bb321c6333.jpg" alt="Hangers" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Hangers</h3>
-                <p class="price">#2,500</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="557468a5442aea594d08d24ebb981a34.jpg" alt="Laundry baskets" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Laundry baskets</h3>
-                <p class="price">#6,300</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="6b25660239b433c015c24ee181c69ce4.jpg" alt="Buckets and bowls" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Buckets and bowls</h3>
-                <p class="price">#5,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-        </section>
-      
-        <section class="category">
-          <h2>Fashion &amp; Accessories</h2>
-          <div class="products">
-            <div class="product-card">
-              <div class="product-image">
-                <img src="9f69322e24c25a6a1efb0130c87fb5f6.jpg" alt="Backpacks and school bags" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Backpacks and school bags</h3>
-                <p class="price">#7,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="0f5ca7b9d4715d7bddfdc198c8fc1bcb.jpg" alt="Wristwatches" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Wristwatches</h3>
-                <p class="price">#10,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="assets/images/caps.jpg" alt="Caps" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Caps</h3>
-                <p class="price">#5,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="1e1eb110d90e9e8038cd9fa3474c7123.jpg" alt="Socks" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Socks</h3>
-                <p class="price">#1000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-      
-            <div class="product-card">
-              <div class="product-image">
-                <img src="2a6dc3bdc9759bdaf42082263110ef4a.jpg" alt="Slippers" loading="lazy">
-              </div>
-              <div class="product-info">
-                <h3>Slippers</h3>
-                <p class="price">#15,000</p>
-                <button type="button" onclick="addToCart()">Add to Cart</button>
-              </div>
-            </div>
-          </div>
-        </section>
-      
-      </main>
-      <footer class="campus-footer" id="contact">
-        <div class="campus-footer__inner">
-          <div class="campus-footer__brand">
-            <a class="campus-footer__logo" href="index.html">
-              <img src="assets/images/logo.png" alt="Campus Mart logo">
-              <span>
-                <strong>CAMPUS MART</strong>
-                <small>Your campus, your marketplace.</small>
-              </span>
+    <title>Campus Mart | Your Campus Marketplace</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="home-page">
+
+    <!-- HEADER -->
+    <header class="home-header">
+
+        <div class="home-header-main">
+
+            <a href="index.html" class="home-brand">
+                <img src="assets/images/logo.png" alt="Campus Mart Logo">
+
+                <span>
+                    <strong>CAMPUS MART</strong>
+                    <small>Your Campus, Your Marketplace.</small>
+                </span>
             </a>
-      
-            <p>Your One-Stop Campus Shopping Store.</p>
-            <p class="campus-footer__promise">
-              Quality Products <span>|</span> Affordable Prices
-            </p>
-          </div>
-      
-          <nav class="campus-footer__column" aria-label="Marketplace links">
-            <h2>Marketplace</h2>
-            <a href="index.html">Home</a>
+
+            <form class="home-search" action="products.html" method="get">
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="Search for products..."
+                    aria-label="Search products"
+                >
+
+                <button type="submit">Search</button>
+            </form>
+
+        </div>
+
+        <nav class="home-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="products.html">Products</a>
             <a href="about.html">About Us</a>
-            <a href="#products">Products</a>
             <a href="cart.html">Cart</a>
-          </nav>
-      
-          <div class="campus-footer__column">
-            <h2>Shop categories</h2>
-            <a href="#products">School &amp; Stationery</a>
-            <a href="#products">Electronics</a>
-            <a href="#products">Personal Care</a>
-            <a href="#products">Hostel Essentials</a>
-            <a href="#products">Fashion &amp; Accessories</a>
-          </div>
-      
-          <div class="campus-footer__column">
-            <h2>For shoppers</h2>
-            <p>Find school supplies, electronics, personal care items, and hostel essentials for campus life.</p>
-            <a class="campus-footer__shop-link" href="#products">Browse products →</a>
-          </div>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+
+                <span class="hero-label">WELCOME TO CAMPUS MART</span>
+
+                <h1>
+                    Everything You Need for Campus Life,
+                    <span>All in One Place.</span>
+                </h1>
+
+                <p>
+                    From school supplies to everyday essentials,
+                    discover affordable products that make student
+                    life easier and more convenient.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="products.html" class="primary-btn">
+                        Shop Now
+                    </a>
+
+                    <a href="#categories" class="secondary-btn">
+                        Explore Categories
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHOP BY CATEGORY -->
+        <section class="home-categories" id="categories">
+
+            <div class="section-heading">
+
+                <span>EXPLORE OUR STORE</span>
+
+                <h2>Shop by Category</h2>
+
+                <p>
+                    Find what you need without going through
+                    everything in the store.
+                </p>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="products.html#school-supplies" class="home-category-card">
+
+                    <div class="category-icon">📚</div>
+
+                    <h3>School & Stationery</h3>
+
+                    <p>Books, pens, calculators and more.</p>
+
+                    <span>Explore Category →</span>
+
+                </a>
+
+
+                <a href="products.html#electronics" class="home-category-card">
+
+                    <div class="category-icon">🎧</div>
+
+                    <h3>Electronics & Tech</h3>
+
+                    <p>Accessories and everyday tech essentials.</p>
+
+                    <span>Explore Category →</span>
+
+                </a>
+
+
+                <a href="products.html#personal-care" class="home-category-card">
+
+                    <div class="category-icon">🧴</div>
+
+                    <h3>Personal Care</h3>
+
+                    <p>Everyday hygiene and personal care products.</p>
+
+                    <span>Explore Category →</span>
+
+                </a>
+
+
+                <a href="products.html#hostel-essentials" class="home-category-card">
+
+                    <div class="category-icon">🛏️</div>
+
+                    <h3>Hostel Essentials</h3>
+
+                    <p>Everything you need for your room.</p>
+
+                    <span>Explore Category →</span>
+
+                </a>
+
+
+                <a href="products.html#fashion" class="home-category-card">
+
+                    <div class="category-icon">🎒</div>
+
+                    <h3>Fashion & Accessories</h3>
+
+                    <p>Bags, watches, socks and accessories.</p>
+
+                    <span>Explore Category →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="featured-section">
+
+            <div class="section-heading">
+
+                <span>OUR SELECTION</span>
+
+                <h2>Popular Campus Essentials</h2>
+
+                <p>
+                    Check out some of the everyday essentials
+                    available at Campus Mart.
+                </p>
+
+            </div>
+
+
+            <div class="featured-grid">
+
+
+                <div class="featured-card">
+
+                    <img
+                        src="images/0db3bc4bfb88eb477522f1b2145da0b3.jpg"
+                        alt="Notebooks and Jotters"
+                    >
+
+                    <div class="featured-info">
+
+                        <h3>Notebooks and Jotters</h3>
+
+                        <p>School & Stationery</p>
+
+                        <a href="products.html#school-supplies">
+                            View Product →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="featured-card">
+
+                    <img
+                        src="images/e0edd2e98c31355a9ec8dd109f88872d.jpg"
+                        alt="Earphones and Headphones"
+                    >
+
+                    <div class="featured-info">
+
+                        <h3>Earphones & Headphones</h3>
+
+                        <p>Electronics & Tech</p>
+
+                        <a href="products.html#electronics">
+                            View Product →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="featured-card">
+
+                    <img
+                        src="images/bad24217fc76b763c1601da9ee86fc54.jpg"
+                        alt="Bedsheets and Pillowcases"
+                    >
+
+                    <div class="featured-info">
+
+                        <h3>Bedsheets & Pillowcases</h3>
+
+                        <p>Hostel Essentials</p>
+
+                        <a href="products.html#hostel-essentials">
+                            View Product →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="featured-card">
+
+                    <img
+                        src="images/9f69322e24c25a6a1efb0130c87fb5f6.jpg"
+                        alt="Backpacks and School Bags"
+                    >
+
+                    <div class="featured-info">
+
+                        <h3>Backpacks & School Bags</h3>
+
+                        <p>Fashion & Accessories</p>
+
+                        <a href="products.html#fashion">
+                            View Product →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="featured-more">
+
+                <a href="products.html" class="primary-btn">
+                    View All Products
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHY CAMPUS MART -->
+        <section class="why-campus">
+
+            <div class="section-heading">
+
+                <span>WHY CHOOSE US?</span>
+
+                <h2>Making Campus Shopping Easier</h2>
+
+                <p>
+                    Campus Mart is designed around the everyday
+                    needs of students.
+                </p>
+
+            </div>
+
+
+            <div class="benefits-grid">
+
+                <div class="benefit-card">
+
+                    <div class="benefit-icon">🛍️</div>
+
+                    <h3>Everyday Essentials</h3>
+
+                    <p>
+                        Access different categories of products
+                        in one convenient marketplace.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit-card">
+
+                    <div class="benefit-icon">💰</div>
+
+                    <h3>Affordable Shopping</h3>
+
+                    <p>
+                        Find essential products at convenient
+                        and student-friendly prices.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit-card">
+
+                    <div class="benefit-icon">🎓</div>
+
+                    <h3>Built for Students</h3>
+
+                    <p>
+                        A marketplace focused on the needs
+                        of academic and everyday campus life.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="home-cta">
+
+            <h2>Ready to Make Campus Shopping Easier?</h2>
+
+            <p>
+                Explore our collection and find the essentials
+                you need for everyday student life.
+            </p>
+
+            <a href="products.html" class="cta-btn">
+                Start Shopping
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="campus-footer">
+
+        <div class="campus-footer__inner">
+
+
+            <div class="campus-footer__brand">
+
+                <a class="campus-footer__logo" href="index.html">
+
+                    <img src="assets/images/logo.png" alt="Campus Mart Logo">
+
+                    <span>
+                        <strong>CAMPUS MART</strong>
+                        <small>Your Campus, Your Marketplace.</small>
+                    </span>
+
+                </a>
+
+                <p>Your One-Stop Campus Shopping Store.</p>
+
+                <p class="campus-footer__promise">
+                    Quality Products | Affordable Prices
+                </p>
+
+            </div>
+
+
+            <div class="campus-footer__column">
+
+                <h2>Marketplace</h2>
+
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About Us</a>
+                <a href="cart.html">Cart</a>
+
+            </div>
+
+
+            <div class="campus-footer__column">
+
+                <h2>Shop Categories</h2>
+
+                <a href="products.html#school-supplies">School Supplies</a>
+                <a href="products.html#electronics">Electronics</a>
+                <a href="products.html#personal-care">Personal Care</a>
+                <a href="products.html#hostel-essentials">Hostel Essentials</a>
+                <a href="products.html#fashion">Fashion</a>
+
+            </div>
+
+
+            <div class="campus-footer__column">
+
+                <h2>About Campus Mart</h2>
+
+                <p>
+                    We provide students with access to everyday
+                    essentials for academic and campus life.
+                </p>
+
+                <a href="about.html" class="campus-footer__shop-link">
+                    Learn More →
+                </a>
+
+            </div>
+
+
         </div>
-      
+
+
         <div class="campus-footer__bottom">
-          <p>© 2026 CAMPUS MART. All rights reserved.</p>
+
+            <p>© 2026 Campus Mart. All Rights Reserved.</p>
+
         </div>
-      </footer>
+
+    </footer>
+
 </body>
 </html>
