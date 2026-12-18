@@ -545,40 +545,6 @@
     line-height: 1.6;
 }
 
-.products-page header {
-    background-color: #52A879;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-.products-page header h1 {
-    font-size: 30px;
-}
-
-.products-page header p {
-    margin-top: 5px;
-}
-
-.products-page nav {
-    background-color: white;
-    padding: 15px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-}
-
-.products-page nav a {
-    color: #36865d;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.products-page nav a:hover {
-    color: #245b3e;
-}
-
 .products-page main {
     max-width: 1200px;
     margin: auto;
@@ -653,14 +619,6 @@
 
 /* MOBILE RESPONSIVENESS */
 @media (max-width: 600px) {
-    .products-page header h1 {
-        font-size: 25px;
-    }
-
-    .products-page nav {
-        gap: 15px;
-    }
-
     .products-page .product-container {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
