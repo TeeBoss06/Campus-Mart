@@ -504,38 +504,51 @@
 
 /* CAMPUS-MART - ABOUT PAGE STYLING */
 
+/* ABOUT PAGE CONTAINERS */
 .about-page {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
     background-color: #F5F8F6;
-    color: #26332E;
 }
 
 .about-page main {
     max-width: 900px;
-    margin: 40px auto;
+    margin: 45px auto;
     padding: 0 20px;
 }
 
-.about-page section {
-    margin-bottom: 25px;
-    padding: 20px;
-    border-left: 4px solid #176B52;
+.about-page main section {
     background-color: #FFFFFF;
+    margin-bottom: 25px;
+    padding: 28px;
+    border-left: 5px solid #F2B84B;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(15, 81, 63, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.about-page section h2 {
+.about-page main section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(15, 81, 63, 0.12);
+}
+
+.about-page main section h2 {
     color: #176B52;
+    margin-top: 0;
+    margin-bottom: 12px;
 }
 
-.about-page section p {
-    line-height: 1.7;
+.about-page main section p {
+    color: #26332E;
+    line-height: 1.8;
+    margin-bottom: 0;
 }
 
 @media (max-width: 600px) {
     .about-page main {
         margin: 25px auto;
+    }
+
+    .about-page main section {
+        padding: 22px;
     }
 }
 
