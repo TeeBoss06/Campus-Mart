@@ -11,18 +11,40 @@
 
 <body class="products-page">
 
-    <!-- HEADER -->
-    <header>
-        <h1>Campus-Mart</h1>
-        <p>Student's Essentials Store</p>
+   <body class="home-page">
+    <header class="home-header">
 
-        <!-- NAVIGATION -->
-        <nav>
-            <a href="index.html">Home</a>
+        <div class="home-header-main">
+
+            <a href="index.html" class="home-brand">
+                <img src="images/logo.png" alt="Campus Mart Logo">
+
+                <span>
+                    <strong>CAMPUS MART</strong>
+                    <small>Your Campus, Your Marketplace.</small>
+                </span>
+            </a>
+
+            <form class="home-search" action="products.html" method="get">
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="Search for products..."
+                    aria-label="Search products"
+                >
+
+                <button type="submit">Search</button>
+            </form>
+
+        </div>
+
+        <nav class="home-nav">
+            <a href="index.html" class="active">Home</a>
             <a href="products.html">Products</a>
             <a href="about.html">About Us</a>
             <a href="cart.html">Cart</a>
         </nav>
+
     </header>
 
 
