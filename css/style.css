@@ -510,36 +510,6 @@
     color: #333333;
 }
 
-.about-page header {
-    background-color: #52A879;
-    color: #FFFFFF;
-    text-align: center;
-    padding: 30px 15px;
-}
-
-.about-page header h1 {
-    margin: 0;
-    font-size: 30px;
-}
-
-.about-page header p {
-    margin-top: 8px;
-}
-
-.about-page nav {
-    background-color: #FFFFFF;
-    text-align: center;
-    padding: 18px 10px;
-    border-bottom: 2px solid #52A879;
-}
-
-.about-page nav a {
-    color: #52A879;
-    text-decoration: none;
-    margin: 0 12px;
-    font-weight: bold;
-}
-
 .about-page main {
     max-width: 900px;
     margin: 40px auto;
