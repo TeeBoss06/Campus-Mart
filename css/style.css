@@ -1,4 +1,3 @@
-```css
 /* CAMPUS MART HOMEPAGE */
 * {
     font-family: 'Poppins', sans-serif;
@@ -703,4 +702,9 @@
 .products-page select:focus {
     border-color: #126b40;
     box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15);
+}
+
+/* CATEGORY ANCHOR NAVIGATION */
+.products-page main section[id] {
+    scroll-margin-top: 140px;
 }
