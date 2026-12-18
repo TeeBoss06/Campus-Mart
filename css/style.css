@@ -1,9 +1,11 @@
 ```css
 /* CAMPUS MART HOMEPAGE */
+* {
+    font-family: 'Poppins', sans-serif;
+}
 
 .home-page {
     margin: 0;
-    font-family: Arial, sans-serif;
     color: #26332E;
     background: #FFFFFF;
     line-height: 1.6;
@@ -99,6 +101,8 @@
 
 /* NAVIGATION */
 
+/* NAVIGATION */
+
 .home-nav {
     display: flex;
     justify-content: center;
@@ -107,15 +111,19 @@
     border-top: 1px solid rgba(255,255,255,0.2);
 }
 
-.home-nav a {
+.home-nav a,
+.home-nav a:link,
+.home-nav a:visited {
     color: #FFFFFF;
-    font-weight: bold;
+    font-weight: 600;
     font-size: 14px;
+    text-decoration: none;
 }
 
 .home-nav a:hover,
 .home-nav a.active {
     color: #F2B84B;
+    text-decoration: none;
 }
 
 
@@ -556,7 +564,6 @@
 /* CAMPUS-MART PRODUCTS PAGE STYLING */
 
 .products-page {
-    font-family: Arial, sans-serif;
     background-color: #F5F8F6;
     color: #26332E;
     line-height: 1.6;
