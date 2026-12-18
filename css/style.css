@@ -651,14 +651,6 @@
     background-color: #36865d;
 }
 
-.products-page footer {
-    background-color: #52A879;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 30px;
-}
-
 /* MOBILE RESPONSIVENESS */
 @media (max-width: 600px) {
     .products-page header h1 {
