@@ -1,9 +1,11 @@
-/*CAMPUS MART HOMEPAGE*/
+```css
+/* CAMPUS MART HOMEPAGE */
+
 .home-page {
     margin: 0;
     font-family: Arial, sans-serif;
-    color: #333333;
-    background: #ffffff;
+    color: #26332E;
+    background: #FFFFFF;
     line-height: 1.6;
 }
 
@@ -19,7 +21,7 @@
 /* HEADER */
 
 .home-header {
-    background: #ffffff;
+    background: #176B52;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -40,7 +42,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #36865d;
+    color: #FFFFFF;
 }
 
 .home-brand img {
@@ -60,7 +62,7 @@
 }
 
 .home-brand small {
-    color: #777777;
+    color: #F5F8F6;
     font-size: 11px;
 }
 
@@ -84,14 +86,14 @@
 .home-search button {
     padding: 0 20px;
     border: none;
-    background: #52A879;
-    color: white;
+    background: #F2B84B;
+    color: #26332E;
     cursor: pointer;
     font-weight: bold;
 }
 
 .home-search button:hover {
-    background: #36865d;
+    background: #e5a832;
 }
 
 
@@ -102,18 +104,18 @@
     justify-content: center;
     gap: 35px;
     padding: 13px;
-    border-top: 1px solid #eeeeee;
+    border-top: 1px solid rgba(255,255,255,0.2);
 }
 
 .home-nav a {
-    color: #444444;
+    color: #FFFFFF;
     font-weight: bold;
     font-size: 14px;
 }
 
 .home-nav a:hover,
 .home-nav a.active {
-    color: #52A879;
+    color: #F2B84B;
 }
 
 
@@ -123,7 +125,7 @@
     min-height: 430px;
     display: flex;
     align-items: center;
-    background: #f1f8f3;
+    background: #F5F8F6;
     padding: 65px 8%;
 }
 
@@ -133,7 +135,7 @@
 
 .hero-label {
     display: inline-block;
-    color: #36865d;
+    color: #176B52;
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 1.5px;
@@ -144,15 +146,15 @@
     font-size: 43px;
     line-height: 1.2;
     margin: 0 0 20px;
-    color: #26372b;
+    color: #0F513F;
 }
 
 .hero-content h1 span {
-    color: #52A879;
+    color: #176B52;
 }
 
 .hero-content p {
-    color: #666666;
+    color: #26332E;
     font-size: 16px;
     max-width: 570px;
     margin-bottom: 28px;
@@ -174,22 +176,22 @@
 }
 
 .primary-btn {
-    background: #52A879;
-    color: white;
+    background: #F2B84B;
+    color: #26332E;
 }
 
 .primary-btn:hover {
-    background: #36865d;
+    background: #e5a832;
 }
 
 .secondary-btn {
-    color: #36865d;
-    border: 1px solid #52A879;
-    background: white;
+    color: #176B52;
+    border: 1px solid #176B52;
+    background: #FFFFFF;
 }
 
 .secondary-btn:hover {
-    background: #e6f3e9;
+    background: #F5F8F6;
 }
 
 
@@ -202,20 +204,20 @@
 }
 
 .section-heading > span {
-    color: #52A879;
+    color: #176B52;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1.5px;
 }
 
 .section-heading h2 {
-    color: #26372b;
+    color: #0F513F;
     font-size: 29px;
     margin: 8px 0;
 }
 
 .section-heading p {
-    color: #777777;
+    color: #26332E;
     margin: 0;
 }
 
@@ -239,13 +241,13 @@
     padding: 25px 20px;
     border: 1px solid #eeeeee;
     border-radius: 10px;
-    background: white;
+    background: #FFFFFF;
     transition: 0.2s;
 }
 
 .home-category-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 7px 20px rgba(15,81,63,0.12);
 }
 
 .category-icon {
@@ -254,19 +256,19 @@
 }
 
 .home-category-card h3 {
-    color: #26372b;
+    color: #0F513F;
     font-size: 17px;
     margin: 0 0 8px;
 }
 
 .home-category-card p {
-    color: #777777;
+    color: #26332E;
     font-size: 13px;
     min-height: 40px;
 }
 
 .home-category-card > span {
-    color: #36865d;
+    color: #176B52;
     font-size: 13px;
     font-weight: bold;
 }
@@ -276,7 +278,7 @@
 
 .featured-section {
     padding: 70px 7%;
-    background: #f7faf8;
+    background: #F5F8F6;
 }
 
 .featured-grid {
@@ -288,7 +290,7 @@
 }
 
 .featured-card {
-    background: white;
+    background: #FFFFFF;
     border-radius: 10px;
     overflow: hidden;
     border: 1px solid #eeeeee;
@@ -297,7 +299,7 @@
 
 .featured-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 7px 20px rgba(15,81,63,0.12);
 }
 
 .featured-card img {
@@ -312,19 +314,19 @@
 }
 
 .featured-info h3 {
-    color: #26372b;
+    color: #0F513F;
     font-size: 16px;
     margin: 0 0 5px;
 }
 
 .featured-info p {
-    color: #888888;
+    color: #26332E;
     font-size: 13px;
 }
 
 .featured-info a {
     display: inline-block;
-    color: #36865d;
+    color: #176B52;
     font-size: 13px;
     font-weight: bold;
 }
@@ -352,7 +354,7 @@
 .benefit-card {
     text-align: center;
     padding: 25px 20px;
-    background: #f7faf8;
+    background: #F5F8F6;
     border-radius: 10px;
 }
 
@@ -362,12 +364,12 @@
 }
 
 .benefit-card h3 {
-    color: #36865d;
+    color: #176B52;
     font-size: 17px;
 }
 
 .benefit-card p {
-    color: #777777;
+    color: #26332E;
     font-size: 14px;
 }
 
@@ -377,8 +379,8 @@
 .home-cta {
     padding: 65px 20px;
     text-align: center;
-    background: #52A879;
-    color: white;
+    background: #176B52;
+    color: #FFFFFF;
 }
 
 .home-cta h2 {
@@ -393,14 +395,14 @@
 .cta-btn {
     display: inline-block;
     padding: 13px 28px;
-    background: white;
-    color: #36865d;
+    background: #F2B84B;
+    color: #26332E;
     border-radius: 5px;
     font-weight: bold;
 }
 
 .cta-btn:hover {
-    background: #eeeeee;
+    background: #e5a832;
 }
 
 
@@ -500,14 +502,14 @@
 }
 
 
-/* Campus-Mart - About Page Styling */
+/* CAMPUS-MART - ABOUT PAGE STYLING */
 
 .about-page {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    background-color: #FFFFFF;
-    color: #333333;
+    background-color: #F5F8F6;
+    color: #26332E;
 }
 
 .about-page main {
@@ -519,11 +521,12 @@
 .about-page section {
     margin-bottom: 25px;
     padding: 20px;
-    border-left: 4px solid #52A879;
+    border-left: 4px solid #176B52;
+    background-color: #FFFFFF;
 }
 
 .about-page section h2 {
-    color: #52A879;
+    color: #176B52;
 }
 
 .about-page section p {
@@ -536,12 +539,13 @@
     }
 }
 
-/* CAMPUS-MART PRODUCTS PAGE STYLING*/
+
+/* CAMPUS-MART PRODUCTS PAGE STYLING */
 
 .products-page {
     font-family: Arial, sans-serif;
-    background-color: #f5f8f6;
-    color: #333333;
+    background-color: #F5F8F6;
+    color: #26332E;
     line-height: 1.6;
 }
 
@@ -557,7 +561,7 @@
 }
 
 .products-page main > section:first-child h2 {
-    color: #36865d;
+    color: #176B52;
     font-size: 28px;
 }
 
@@ -566,9 +570,9 @@
 }
 
 .products-page main > section h2 {
-    color: #36865d;
+    color: #176B52;
     margin-bottom: 18px;
-    border-bottom: 2px solid #52A879;
+    border-bottom: 2px solid #F2B84B;
     padding-bottom: 8px;
 }
 
@@ -579,11 +583,11 @@
 }
 
 .products-page .product-card {
-    background-color: white;
+    background-color: #FFFFFF;
     border-radius: 10px;
     padding: 15px;
     text-align: center;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 3px 10px rgba(15,81,63,0.08);
     transition: transform 0.2s;
 }
 
@@ -601,11 +605,12 @@
 .products-page .product-card h3 {
     font-size: 16px;
     margin: 12px 0;
+    color: #0F513F;
 }
 
 .products-page .product-card button {
-    background-color: #52A879;
-    color: white;
+    background-color: #F2B84B;
+    color: #26332E;
     border: none;
     padding: 10px 16px;
     border-radius: 5px;
@@ -614,10 +619,12 @@
 }
 
 .products-page .product-card button:hover {
-    background-color: #36865d;
+    background-color: #e5a832;
 }
 
+
 /* MOBILE RESPONSIVENESS */
+
 @media (max-width: 600px) {
     .products-page .product-container {
         grid-template-columns: repeat(2, 1fr);
@@ -633,14 +640,18 @@
     }
 }
 
+
+/* FOOTER */
+
 .campus-footer {
-    background: #26372b;
+    background: #0F513F;
     padding: 20px;
     text-align: center;
 }
 
 .campus-footer__bottom p {
-    color: #ffffff;
+    color: #FFFFFF;
     font-size: 14px;
     margin: 0;
 }
+```
