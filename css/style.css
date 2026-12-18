@@ -530,19 +530,7 @@
     line-height: 1.7;
 }
 
-.about-page footer {
-    background-color: #52A879;
-    color: #FFFFFF;
-    text-align: center;
-    padding: 18px;
-}
-
 @media (max-width: 600px) {
-    .about-page nav a {
-        display: inline-block;
-        margin: 6px;
-    }
-
     .about-page main {
         margin: 25px auto;
     }
