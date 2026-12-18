@@ -578,9 +578,7 @@
     }
 }
 
-/* ==========================
-   PRODUCTS PAGE STYLING
-========================== */
+/* CAMPUS-MART PRODUCTS PAGE STYLING*/
 
 .products-page {
     font-family: Arial, sans-serif;
@@ -727,4 +725,123 @@
     }
 }
 
+/* CAMPUS MART FOOTER */
 
+.campus-footer {
+    background: #26372b;
+    color: #ffffff;
+    padding: 50px 7% 20px;
+}
+
+.campus-footer__inner {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 35px;
+}
+
+.campus-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.campus-footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+}
+
+.campus-footer__logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.campus-footer__logo span {
+    display: flex;
+    flex-direction: column;
+}
+
+.campus-footer__logo strong {
+    font-size: 18px;
+}
+
+.campus-footer__logo small {
+    color: #cccccc;
+    font-size: 11px;
+}
+
+.campus-footer__brand p {
+    color: #dddddd;
+    font-size: 14px;
+}
+
+.campus-footer__promise {
+    color: #52A879 !important;
+    font-weight: bold;
+}
+
+.campus-footer__column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.campus-footer__column h2 {
+    font-size: 17px;
+    margin: 0 0 8px;
+    color: #52A879;
+}
+
+.campus-footer__column a {
+    color: #dddddd;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.campus-footer__column a:hover {
+    color: #52A879;
+}
+
+.campus-footer__column p {
+    color: #dddddd;
+    font-size: 14px;
+    margin: 0;
+}
+
+.campus-footer__shop-link {
+    color: #52A879 !important;
+    font-weight: bold;
+}
+
+.campus-footer__bottom {
+    max-width: 1200px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #526057;
+    text-align: center;
+}
+
+.campus-footer__bottom p {
+    color: #cccccc;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* FOOTER RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .campus-footer__inner {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .campus-footer__inner {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
