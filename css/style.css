@@ -684,6 +684,7 @@
 /* Products page dropdown styling */
 .products-page select {
     width: 100%;
+    appearance: none;
     padding: 12px 15px;
     margin: 10px 0 15px;
     border: 1.5px solid #198754;
