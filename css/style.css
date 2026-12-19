@@ -680,3 +680,25 @@
     text-align: center;
     margin: 12px 0;
 }
+
+/* Products page dropdown styling */
+.products-page select {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0 15px;
+    border: 1.5px solid #198754;
+    border-radius: 10px;
+    background-color: #f8fff9;
+    color: #222;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.products-page select:focus {
+    border-color: #126b40;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15);
+}
