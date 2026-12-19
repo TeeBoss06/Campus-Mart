@@ -381,6 +381,428 @@
         <p>&copy; 2026 Campus Mart. All Rights Reserved.</p>
     </div>
 </footer>
-</body>
+
+<script>
+/*
+ * Campus Mart product variants.
+ * Keeps Team 3's cart script untouched by updating the Add to Cart
+ * button's data-id, data-name and data-price attributes.
+ */
+(function () {
+    const catalogue = {
+        "Notebooks and Jotters": {
+            brands: [
+                { name: "Longman", extra: 100 },
+                { name: "Mintra", extra: 0 },
+                { name: "Generic", extra: -50 }
+            ],
+            variants: [
+                { name: "20 leaves", price: 300 },
+                { name: "40 leaves", price: 500 },
+                { name: "60 leaves", price: 700 },
+                { name: "80 leaves", price: 1000 }
+            ]
+        },
+        "Pens and Pencils": {
+            brands: [
+                { name: "BIC", extra: 200 },
+                { name: "Deli", extra: 100 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Standard pack", price: 500 },
+                { name: "Premium pack", price: 900 }
+            ]
+        },
+        "Highlighters and Markers": {
+            brands: [
+                { name: "Stabilo", extra: 500 },
+                { name: "Deli", extra: 200 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Single marker", price: 1000 },
+                { name: "Pack of 4", price: 2500 },
+                { name: "Pack of 6", price: 3500 }
+            ]
+        },
+        "Files and Folders": {
+            brands: [
+                { name: "Deli", extra: 300 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Plastic file", price: 700 },
+                { name: "Expanding folder", price: 1500 },
+                { name: "Document wallet", price: 1000 }
+            ]
+        },
+        "Calculators": {
+            brands: [
+                { name: "Casio", extra: 1500 },
+                { name: "Citizen", extra: 500 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Basic calculator", price: 2500 },
+                { name: "Scientific calculator", price: 8000 }
+            ]
+        },
+        "Earphones and Headphones": {
+            brands: [
+                { name: "Oraimo", extra: 1500 },
+                { name: "JBL", extra: 4500 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Wired", price: 2500 },
+                { name: "Wireless", price: 7000 }
+            ]
+        },
+        "Power Banks": {
+            brands: [
+                { name: "Oraimo", extra: 2000 },
+                { name: "Anker", extra: 7000 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "10,000mAh", price: 12000 },
+                { name: "20,000mAh", price: 20000 }
+            ]
+        },
+        "Phone Chargers": {
+            brands: [
+                { name: "Oraimo", extra: 1000 },
+                { name: "Samsung", extra: 1500 },
+                { name: "Tecno", extra: 500 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Standard charger", price: 2500 },
+                { name: "Fast charger", price: 4500 }
+            ]
+        },
+        "USB Flash Drives": {
+            brands: [
+                { name: "SanDisk", extra: 1000 },
+                { name: "Kingston", extra: 700 },
+                { name: "HP", extra: 500 }
+            ],
+            variants: [
+                { name: "16GB", price: 4000 },
+                { name: "32GB", price: 5500 },
+                { name: "64GB", price: 8000 }
+            ]
+        },
+        "Extension Boxes": {
+            brands: [
+                { name: "Binatone", extra: 1500 },
+                { name: "Lontor", extra: 1000 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "3-way", price: 3000 },
+                { name: "4-way", price: 4000 },
+                { name: "6-way", price: 5500 }
+            ]
+        },
+        "Toothpaste and Toothbrushes": {
+            brands: [
+                { name: "Colgate", extra: 300 },
+                { name: "Closeup", extra: 200 },
+                { name: "Oral-B", extra: 700 }
+            ],
+            variants: [
+                { name: "Toothpaste", price: 1500 },
+                { name: "Toothbrush", price: 1000 },
+                { name: "Toothpaste + toothbrush set", price: 2500 }
+            ]
+        },
+        "Bathing Soaps and Body Wash": {
+            brands: [
+                { name: "Dove", extra: 500 },
+                { name: "Lux", extra: 100 },
+                { name: "Dettol", extra: 300 }
+            ],
+            variants: [
+                { name: "Bathing soap", price: 1200 },
+                { name: "Body wash", price: 2500 },
+                { name: "Pack of 3 soaps", price: 3000 }
+            ]
+        },
+        "Body Lotions": {
+            brands: [
+                { name: "Nivea", extra: 1000 },
+                { name: "Vaseline", extra: 500 },
+                { name: "Dove", extra: 800 }
+            ],
+            variants: [
+                { name: "Small bottle", price: 2000 },
+                { name: "Medium bottle", price: 3500 },
+                { name: "Large bottle", price: 5000 }
+            ]
+        },
+        "Deodorants": {
+            brands: [
+                { name: "Nivea", extra: 700 },
+                { name: "Rexona", extra: 500 },
+                { name: "Dove", extra: 800 }
+            ],
+            variants: [
+                { name: "Roll-on", price: 2500 },
+                { name: "Spray", price: 3500 }
+            ]
+        },
+        "Sanitary Products": {
+            brands: [
+                { name: "Always", extra: 500 },
+                { name: "Kotex", extra: 700 },
+                { name: "LadyCare", extra: 0 }
+            ],
+            variants: [
+                { name: "Regular pack", price: 2000 },
+                { name: "Long/overnight pack", price: 2800 }
+            ]
+        },
+        "Bedsheets and Pillowcases": {
+            brands: [
+                { name: "Premium Cotton", extra: 2500 },
+                { name: "Microfiber", extra: 1000 },
+                { name: "Everyday Essentials", extra: 0 }
+            ],
+            variants: [
+                { name: "Single", price: 7000 },
+                { name: "Double", price: 10000 },
+                { name: "King", price: 13000 }
+            ]
+        },
+        "Pillows": {
+            brands: [
+                { name: "Hollow Fibre", extra: 0 },
+                { name: "Memory Foam", extra: 5000 },
+                { name: "Microfibre", extra: 1500 }
+            ],
+            variants: [
+                { name: "Standard size", price: 5000 },
+                { name: "Large size", price: 7000 }
+            ]
+        },
+        "Hangers": {
+            brands: [
+                { name: "Plastic", extra: 0 },
+                { name: "Wooden", extra: 1500 },
+                { name: "Metal", extra: 1000 }
+            ],
+            variants: [
+                { name: "Pack of 5", price: 1000 },
+                { name: "Pack of 10", price: 1800 }
+            ]
+        },
+        "Laundry Baskets": {
+            brands: [
+                { name: "Plastic", extra: 0 },
+                { name: "Foldable Fabric", extra: 1500 },
+                { name: "Ventilated", extra: 1000 }
+            ],
+            variants: [
+                { name: "Small", price: 3500 },
+                { name: "Medium", price: 5000 },
+                { name: "Large", price: 7000 }
+            ]
+        },
+        "Buckets and Bowls": {
+            brands: [
+                { name: "Generic", extra: 0 },
+                { name: "Heavy-duty", extra: 1000 },
+                { name: "Lightweight", extra: -200 }
+            ],
+            variants: [
+                { name: "Small", price: 2000 },
+                { name: "Medium", price: 2800 },
+                { name: "Large", price: 3500 }
+            ]
+        },
+        "Backpacks and School Bags": {
+            brands: [
+                { name: "Nike", extra: 5000 },
+                { name: "Adidas", extra: 4500 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Small", price: 5000 },
+                { name: "Medium", price: 8000 },
+                { name: "Large", price: 12000 }
+            ]
+        },
+        "Wristwatches": {
+            brands: [
+                { name: "Casio", extra: 5000 },
+                { name: "SKMEI", extra: 2500 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Digital", price: 5000 },
+                { name: "Analogue", price: 6500 }
+            ]
+        },
+        "Caps": {
+            brands: [
+                { name: "Nike", extra: 2500 },
+                { name: "Adidas", extra: 2200 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Plain", price: 2000 },
+                { name: "Adjustable", price: 2800 }
+            ]
+        },
+        "Socks": {
+            brands: [
+                { name: "Adidas", extra: 1500 },
+                { name: "Puma", extra: 1200 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Single pair", price: 1000 },
+                { name: "Pack of 3", price: 2500 }
+            ]
+        },
+        "Slippers": {
+            brands: [
+                { name: "Adidas", extra: 2500 },
+                { name: "Nike", extra: 3000 },
+                { name: "Generic", extra: 0 }
+            ],
+            variants: [
+                { name: "Sizes 38–40", price: 3000 },
+                { name: "Sizes 41–43", price: 3500 },
+                { name: "Sizes 44–45", price: 4000 }
+            ]
+        }
+    };
+
+    function formatNaira(amount) {
+        return "₦" + Number(amount).toLocaleString("en-NG");
+    }
+
+    function makeSlug(value) {
+        return value.toLowerCase()
+            .replace(/&/g, "and")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+    }
+
+    function addSelect(card, labelText, options, className) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "cm-variant-field";
+
+        const label = document.createElement("label");
+        label.textContent = labelText;
+
+        const select = document.createElement("select");
+        select.className = className;
+        select.setAttribute("aria-label", labelText);
+
+        options.forEach((option, index) => {
+            const item = document.createElement("option");
+            item.value = String(index);
+            item.textContent = option.name;
+            select.appendChild(item);
+        });
+
+        wrapper.append(label, select);
+        card.insertBefore(wrapper, card.querySelector("button"));
+        return select;
+    }
+
+    function initialiseCard(card, productName, settings) {
+        // Remove the old one-dimensional dropdowns; the new controls below
+        // provide brand and product-specific variant selection.
+        card.querySelectorAll("label, select").forEach(node => node.remove());
+
+        const priceElement = card.querySelector(".product-price");
+        const addButton = card.querySelector('button');
+
+        if (!priceElement || !addButton) return;
+
+        const brandSelect = addSelect(
+            card,
+            "Choose brand / type:",
+            settings.brands,
+            "cm-brand-select"
+        );
+
+        const variantSelect = addSelect(
+            card,
+            "Choose variant:",
+            settings.variants,
+            "cm-variant-select"
+        );
+
+        function updateSelection() {
+            const brand = settings.brands[Number(brandSelect.value)];
+            const variant = settings.variants[Number(variantSelect.value)];
+            const finalPrice = Math.max(100, variant.price + brand.extra);
+            const selectedName = productName + " - " + brand.name + " - " + variant.name;
+
+            priceElement.textContent = formatNaira(finalPrice);
+            addButton.dataset.id = makeSlug(selectedName);
+            addButton.dataset.name = selectedName;
+            addButton.dataset.price = String(finalPrice);
+            addButton.dataset.variant = brand.name + " / " + variant.name;
+            addButton.setAttribute("aria-label", "Add " + selectedName + " to cart");
+        }
+
+        brandSelect.addEventListener("change", updateSelection);
+        variantSelect.addEventListener("change", updateSelection);
+        updateSelection();
+    }
+
+    function start() {
+        document.querySelectorAll(".product-card").forEach(card => {
+            const heading = card.querySelector("h3");
+            if (!heading) return;
+
+            const productName = heading.textContent.trim();
+            const settings = catalogue[productName];
+            if (settings) initialiseCard(card, productName, settings);
+        });
+    }
+
+    // Small scoped styles keep the new controls consistent with the page.
+    const style = document.createElement("style");
+    style.textContent = `
+        .products-page .cm-variant-field {
+            margin: 10px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .products-page .cm-variant-field label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .products-page .cm-variant-field select {
+            width: 100%;
+            max-width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5d0;
+            border-radius: 6px;
+            background: #fff;
+            color: #26332e;
+            font: inherit;
+        }
+    `;
+    document.head.appendChild(style);
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+})();
+</script>
+
 <script src="js/script.js"></script>
+</body>
 </html>
