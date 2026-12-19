@@ -1,1 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart | Campus-Mart</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/cart.css" />
+    <!-- Team 3 brand palette -->
+  </head>
+
+  <body class="home-page t3-cart-page">
+    <!-- ===== Shared Campus Mart Header / Navigation ===== -->
+    <header class="home-header">
+      <div class="home-header-main">
+        <a href="index.html" class="home-brand">
+          <img src="images/logo.jpeg" alt="Campus Mart logo">
+          <span>
+            <strong>CAMPUS MART</strong>
+            <small>Your Campus, Your Marketplace.</small>
+          </span>
+        </a>
+
+        <form class="home-search" action="products.html" method="get" role="search">
+          <input type="search" name="search" placeholder="Search for products..." aria-label="Search products">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+      <nav class="home-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About Us</a>
+        <a href="cart.html" class="active" aria-current="page">Cart <span class="t3-cart-badge" data-cart-count>0</span></a>
+      </nav>
+    </header>
+
+    <!-- ===== Main ===== -->
+    <main class="t3-cart container">
+      <div class="t3-cart__heading">
+        <h1>Shopping Cart</h1>
+        <p class="t3-cart__subtitle">
+          Review your campus essentials before checkout.
+        </p>
+      </div>
+
+      <!-- Empty-cart state (shown by script.js when the cart is empty) -->
+      <div class="t3-cart__empty" data-cart-empty hidden>
+        <div class="t3-cart__empty-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 64 64"
+            width="72"
+            height="72"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M8 10h6l6 34h30l6-24H18"></path>
+            <circle cx="26" cy="54" r="4"></circle>
+            <circle cx="48" cy="54" r="4"></circle>
+          </svg>
+        </div>
+        <h2>Your cart is empty</h2>
+        <p>
+          Nothing here yet — browse the store and add some campus essentials.
+        </p>
+        <a href="products.html" class="t3-btn t3-btn--primary"
+          >Go to Products</a
+        >
+      </div>
+
+      <!-- Cart content (shown when the cart has items) -->
+      <div class="t3-cart__content" data-cart-content hidden>
+        <div class="t3-cart__list-wrap">
+          <ul class="t3-cart-items" data-cart-items aria-label="Cart items">
+            <!-- Cart rows are rendered by js/script.js -->
+          </ul>
+
+          <div class="t3-cart__actions">
+            <button
+              type="button"
+              class="t3-btn t3-btn--ghost t3-btn--danger"
+              data-clear-cart
+            >
+              Clear Cart
+            </button>
+            <a href="products.html" class="t3-btn t3-btn--ghost"
+              >Continue Shopping</a
+            >
+          </div>
+        </div>
+
+        <!-- Order summary -->
+        <aside class="t3-cart-summary" aria-label="Order summary">
+          <h2>Order Summary</h2>
+          <div class="t3-cart-summary__row">
+            <span>Items in cart</span>
+            <span data-cart-items-count>0</span>
+          </div>
+          <div class="t3-cart-summary__row t3-cart-summary__row--total">
+            <span>Total</span>
+            <strong data-cart-total>&#8358;0.00</strong>
+          </div>
+          <a
+            href="checkout.html"
+            class="t3-btn t3-btn--primary t3-cart-summary__checkout"
+          >
+            Proceed to Checkout
+          </a>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ===== Shared Campus Mart Footer ===== -->
+    <footer class="campus-footer">
+      <div class="campus-footer__bottom">
+        <p>&copy; 2026 Campus Mart. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Team 3 cart logic: localStorage state, badges, live totals -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
 

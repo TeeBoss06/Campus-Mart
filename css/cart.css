@@ -1,0 +1,614 @@
+:root {
+  /* Brand */
+  --cm-green: #176B52;
+  --cm-green-dark: #12563F;      /* hover */
+  --cm-green-deep: #0E4534;      /* active/pressed */
+  --cm-green-tint: #E7F1ED;      /* light green surface */
+  --cm-green-soft: #D5E7E0;      /* green borders on tint */
+
+  --cm-gold: #F2B84B;
+  --cm-gold-deep: #D9A036;       /* gold hover */
+  --cm-gold-soft: #FDF1DA;       /* light gold surface */
+  --cm-gold-border: #F6DFAF;
+
+  --cm-bg: #F5F8F6;
+  --cm-surface: #FFFFFF;
+
+  /* Neutrals (green-tinted so everything agrees with the palette) */
+  --cm-text: #1B2A24;
+  --cm-text-muted: #5F6F68;
+  --cm-text-faint: #8A978F;
+  --cm-border: #E2EAE6;
+  --cm-border-strong: #CFDAD4;
+
+  /* Functional — destructive actions (× remove, Clear Cart).
+     Swap this to a red (e.g. #C0392B) if you prefer conventional
+     delete colouring; everything else references the var. */
+  --cm-danger: var(--cm-gold);
+
+  --cm-radius: 14px;
+  --cm-radius-sm: 8px;
+  --cm-shadow: 0 6px 18px rgba(23, 107, 82, 0.08);
+  --cm-shadow-lg: 0 24px 60px rgba(14, 45, 34, 0.35);
+}
+
+/* The shared Campus Mart header and footer are styled by css/style.css. */
+body.t3-cart-page {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--cm-text);
+  background: var(--cm-bg);
+  line-height: 1.55;
+}
+
+/* Keep the cart badge consistent with the shared emerald-and-gold navigation. */
+.home-nav .t3-cart-badge {
+  background: var(--cm-gold);
+  color: #26332E;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.t3-btn {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: var(--cm-radius-sm);
+  padding: 0.7rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.18s ease, color 0.18s ease,
+              border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.t3-btn:focus-visible {
+  outline: 3px solid var(--cm-gold);
+  outline-offset: 2px;
+}
+
+/* Main action = the green */
+.t3-btn--primary {
+  background: var(--cm-green);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(23, 107, 82, 0.28);
+}
+
+.t3-btn--primary:hover {
+  background: var(--cm-green-dark);
+  transform: translateY(-1px);
+}
+
+.t3-btn--primary:active {
+  background: var(--cm-green-deep);
+  transform: translateY(0);
+}
+
+/* Secondary / ghost = white with green hover */
+.t3-btn--ghost {
+  background: var(--cm-surface);
+  color: var(--cm-green);
+  border-color: var(--cm-border-strong);
+}
+
+.t3-btn--ghost:hover {
+  border-color: var(--cm-green);
+  background: var(--cm-green-tint);
+}
+
+/* Destructive ghost leans on the gold accent */
+.t3-btn--danger:hover {
+  border-color: var(--cm-gold-deep);
+  background: var(--cm-gold-soft);
+  color: var(--cm-text);
+}
+
+/* ==========================================================================
+   CART BADGE (navigation counter)
+   ========================================================================== */
+.t3-cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  margin-left: 0.3rem;
+  border-radius: 999px;
+  background: var(--cm-green);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+  transition: background-color 0.2s ease;
+}
+
+.t3-cart-badge--zero { background: var(--cm-border-strong); }
+
+/* Gold flash while the count pops */
+@keyframes t3-bump {
+  0%   { transform: scale(1); background-color: var(--cm-green); }
+  40%  { transform: scale(1.45); background-color: var(--cm-gold); color: var(--cm-text); }
+  100% { transform: scale(1); background-color: var(--cm-green); color: #FFFFFF; }
+}
+
+.t3-bump { animation: t3-bump 0.45s ease; }
+
+.nav-cart-link { display: inline-flex; align-items: center; }
+
+/* ==========================================================================
+   CART PAGE — layout
+   ========================================================================== */
+.t3-cart {
+  padding: 2.5rem 0 3rem;
+  min-height: 55vh;
+}
+
+.t3-cart__heading h1 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  letter-spacing: -0.02em;
+  color: var(--cm-text);
+}
+
+/* Gold underline accent under the page title */
+.t3-cart__heading h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  margin-top: 0.55rem;
+  background: var(--cm-gold);
+}
+
+.t3-cart__subtitle {
+  margin: 0 0 1.8rem;
+  color: var(--cm-text-muted);
+}
+
+/* ---------- Empty-cart state ---------- */
+.t3-cart__empty {
+  background: var(--cm-surface);
+  border: 1px dashed var(--cm-border-strong);
+  border-radius: var(--cm-radius);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.t3-cart__empty-icon { color: var(--cm-green); margin-bottom: 0.6rem; }
+
+.t3-cart__empty h2 {
+  margin: 0.4rem 0;
+  font-size: 1.35rem;
+  color: var(--cm-green);
+}
+
+.t3-cart__empty p {
+  margin: 0 0 1.4rem;
+  color: var(--cm-text-muted);
+}
+
+/* ---------- Content grid: list + summary ---------- */
+.t3-cart__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.t3-cart__list-wrap {
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: var(--cm-radius);
+  box-shadow: var(--cm-shadow);
+  padding: 0.5rem 1.25rem 1.25rem;
+}
+
+/* ==========================================================================
+   CART ITEMS
+   ========================================================================== */
+.t3-cart-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.t3-cart-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto 110px 40px;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--cm-bg);
+}
+
+.t3-cart-item:last-child { border-bottom: none; }
+
+.t3-cart-item__media {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--cm-green-tint);
+  border: 1px solid var(--cm-green-soft);
+}
+
+.t3-cart-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.t3-cart-item__name {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--cm-text);
+  word-break: break-word;
+}
+
+.t3-cart-item__unit {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cm-text-muted);
+}
+
+/* ---------- Quantity stepper ---------- */
+.t3-cart-item__qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--cm-border-strong);
+  border-radius: var(--cm-radius-sm);
+  overflow: hidden;
+  background: var(--cm-surface);
+}
+
+.t3-qty-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: var(--cm-bg);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cm-green);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.t3-qty-btn:hover:not(:disabled) {
+  background: var(--cm-gold-soft);
+  color: var(--cm-green-deep);
+}
+
+.t3-qty-btn:active:not(:disabled) { background: var(--cm-gold); }
+
+.t3-qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.t3-qty-value {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--cm-text);
+  background: var(--cm-surface);
+}
+
+/* Line total — green, like all money on this page */
+.t3-cart-item__line {
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--cm-green);
+}
+
+/* ---------- Remove button ---------- */
+.t3-cart-item__remove {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--cm-border);
+  border-radius: 50%;
+  background: var(--cm-surface);
+  color: var(--cm-text-faint);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.t3-cart-item__remove:hover {
+  color: var(--cm-text);
+  border-color: var(--cm-gold-deep);
+  background: var(--cm-gold-soft);
+}
+
+.t3-cart-item__remove:focus-visible {
+  outline: 3px solid var(--cm-gold);
+  outline-offset: 1px;
+}
+
+/* ==========================================================================
+   ACTIONS ROW (Clear Cart / Continue Shopping)
+   ========================================================================== */
+.t3-cart__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 1.1rem;
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--cm-bg);
+}
+
+/* ==========================================================================
+   ORDER SUMMARY
+   ========================================================================== */
+.t3-cart-summary {
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-top: 4px solid var(--cm-green);   /* green cap = main colour */
+  border-radius: var(--cm-radius);
+  box-shadow: var(--cm-shadow);
+  padding: 1.4rem;
+  position: sticky;
+  top: 90px;
+}
+
+.t3-cart-summary h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  color: var(--cm-text);
+}
+
+.t3-cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  color: var(--cm-text-muted);
+  font-size: 0.95rem;
+}
+
+.t3-cart-summary__row--total {
+  border-top: 1px solid var(--cm-border);
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  color: var(--cm-text);
+  font-size: 1.05rem;
+}
+
+/* The big number: main colour */
+.t3-cart-summary__row--total strong {
+  color: var(--cm-green);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.t3-cart-summary__checkout {
+  display: block;
+  width: 100%;
+  margin-top: 1.1rem;
+}
+
+/* Gold accent bar under the checkout CTA */
+.t3-cart-summary__checkout::after {
+  content: "";
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  margin-top: 0.65rem;
+  background: var(--cm-gold);
+}
+
+.t3-cart-summary__note {
+  margin: 0.8rem 0 0;
+  font-size: 0.78rem;
+  color: var(--cm-text-faint);
+  text-align: center;
+}
+
+/* ==========================================================================
+   ADD-TO-CART FEEDBACK
+   ========================================================================== */
+.t3-added-flash {
+  background: var(--cm-green) !important;
+  box-shadow: 0 6px 16px rgba(242, 184, 75, 0.45) !important;
+}
+
+/* ==========================================================================
+   PRODUCT DETAILS MODAL (Team 3 — link cart.css on products.html too,
+   or keep the modal rules in the style.css Team 3 section)
+   ========================================================================== */
+.t3-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.t3-modal[hidden] { display: none !important; }
+
+.t3-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 45, 34, 0.62);   /* green-tinted overlay */
+  backdrop-filter: blur(2px);
+}
+
+.t3-modal__dialog {
+  position: relative;
+  background: var(--cm-surface);
+  border-radius: 16px;
+  width: min(760px, 100%);
+  max-height: min(90vh, 640px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  box-shadow: var(--cm-shadow-lg);
+  animation: t3-modal-in 0.22s ease;
+}
+
+@keyframes t3-modal-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.t3-modal__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cm-surface);
+  color: var(--cm-text-muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(14, 45, 34, 0.2);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.t3-modal__close:hover {
+  background: var(--cm-gold);
+  color: var(--cm-text);
+}
+
+.t3-modal__media {
+  background: var(--cm-green-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+}
+
+.t3-modal__media img {
+  width: 100%;
+  height: 100%;
+  max-height: 480px;
+  object-fit: cover;
+}
+
+.t3-modal__image-note {
+  color: var(--cm-text-faint);
+  font-size: 0.9rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.t3-modal__body {
+  padding: 1.8rem 1.6rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.t3-modal__eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cm-green);
+}
+
+.t3-modal__eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: 0.45rem;
+  background: var(--cm-gold);   /* gold dot accent */
+  vertical-align: middle;
+}
+
+.t3-modal__body h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  color: var(--cm-text);
+  word-break: break-word;
+}
+
+.t3-modal__price {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cm-green);
+}
+
+.t3-modal__price--tbd {
+  color: var(--cm-text-faint);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.t3-modal__desc {
+  margin: 0.2rem 0 0.6rem;
+  color: var(--cm-text-muted);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.t3-modal__add { width: 100%; }
+
+body.t3-modal-open { overflow: hidden; }
+
+/* ==========================================================================
+   FOCUS RINGS — gold everywhere for keyboard users
+   ========================================================================== */
+.t3-cart a:focus-visible,
+.t3-cart button:focus-visible,
+.t3-modal button:focus-visible {
+  outline: 3px solid var(--cm-gold);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 860px) {
+  .t3-cart__content { grid-template-columns: 1fr; }
+
+  .t3-cart-summary { position: static; }
+}
+
+@media (max-width: 640px) {
+  .t3-cart-item {
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "media info remove"
+      "media qty qty"
+      "line line line";
+    row-gap: 0.6rem;
+  }
+
+  .t3-cart-item__media  { grid-area: media; width: 60px; height: 60px; }
+  .t3-cart-item__info   { grid-area: info; }
+  .t3-cart-item__qty    { grid-area: qty; justify-self: start; }
+  .t3-cart-item__line   { grid-area: line; text-align: left; }
+  .t3-cart-item__remove { grid-area: remove; justify-self: end; }
+
+  .t3-modal__dialog {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+  }
+
+  .t3-modal__media { min-height: 200px; max-height: 260px; }
+
+  .t3-cart-page .main-nav a { font-size: 0.88rem; }
+}
