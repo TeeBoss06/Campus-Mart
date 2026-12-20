@@ -1,0 +1,127 @@
+/* CAMPUS MART ORDER CONFIRMATION PAGE */
+
+.confirmation-container {
+    max-width: 850px;
+    margin: 70px auto;
+    padding: 0 20px;
+}
+
+.confirmation-card {
+    background: #FFFFFF;
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    text-align: center;
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E5F4EC;
+    color: #176B52;
+    border-radius: 50%;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.confirmation-card h1 {
+    color: #176B52;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.confirmation-message {
+    color: #26332E;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.order-number-box {
+    background: #F5F8F6;
+    border: 1px dashed #176B52;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.order-number-box span {
+    display: block;
+    color: #68756E;
+    margin-bottom: 10px;
+}
+
+.order-number-box strong {
+    color: #176B52;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+.order-notice {
+    color: #68756E;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.confirmation-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.continue-shopping,
+.back-home {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.continue-shopping {
+    background: #176B52;
+    color: #FFFFFF;
+}
+
+.continue-shopping:hover {
+    background: #0F513F;
+}
+
+.back-home {
+    background: #F2B84B;
+    color: #26332E;
+}
+
+.back-home:hover {
+    background: #E2A735;
+}
+
+@media (max-width: 600px) {
+    .confirmation-container {
+        margin: 35px auto;
+    }
+
+    .confirmation-card {
+        padding: 35px 20px;
+    }
+
+    .confirmation-card h1 {
+        font-size: 1.6rem;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+
+    .continue-shopping,
+    .back-home {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

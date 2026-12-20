@@ -1,0 +1,196 @@
+/* =================================
+   CAMPUS MART CHECKOUT PAGE
+================================= */
+
+.checkout-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.checkout-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.checkout-heading h1 {
+    color: #176B52;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.checkout-heading p {
+    color: #26332E;
+}
+
+/* Main layout */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Form section */
+
+.checkout-form-section,
+.checkout-summary {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.checkout-form-section h2,
+.checkout-summary h2 {
+    color: #176B52;
+    margin-bottom: 25px;
+    font-size: 1.35rem;
+}
+
+.checkout-form-section h2:not(:first-child) {
+    margin-top: 30px;
+}
+
+/* Form fields */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #26332E;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D5DED9;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #176B52;
+    box-shadow: 0 0 0 2px rgba(23, 107, 82, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Place order button */
+
+.checkout-submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #176B52;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+}
+
+.checkout-submit-btn:hover {
+    background: #0F513F;
+}
+
+/* Order summary */
+
+.checkout-summary {
+    position: sticky;
+    top: 20px;
+}
+
+#checkoutItems {
+    margin-bottom: 25px;
+}
+
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #E5EBE7;
+    color: #26332E;
+}
+
+.checkout-item-details {
+    flex: 1;
+}
+
+.checkout-item-details strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.checkout-item-details small {
+    color: #68756E;
+}
+
+.checkout-item-price {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 2px solid #E5EBE7;
+    font-size: 1.1rem;
+}
+
+.checkout-total strong {
+    color: #176B52;
+    font-size: 1.3rem;
+}
+
+.back-to-cart {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #176B52;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-to-cart:hover {
+    text-decoration: underline;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .checkout-container {
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary {
+        position: static;
+    }
+
+    .checkout-form-section,
+    .checkout-summary {
+        padding: 22px;
+    }
+}
