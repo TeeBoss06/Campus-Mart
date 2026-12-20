@@ -803,6 +803,83 @@
 })();
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchForm = document.querySelector(".home-search");
+    const searchInput = searchForm.querySelector('input[name="search"]');
+    const productCards = document.querySelectorAll(".product-card");
+
+    // Read search term from the URL
+    const params = new URLSearchParams(window.location.search);
+    const searchTerm = params.get("search") || "";
+
+    searchInput.value = searchTerm;
+
+    function searchProducts(term) {
+        const query = term.trim().toLowerCase();
+        let matches = 0;
+
+        productCards.forEach(card => {
+            const productName = card.querySelector("h3")?.textContent.toLowerCase() || "";
+            const description = card.querySelector(".product-description")?.textContent.toLowerCase() || "";
+
+            const isMatch = !query ||
+                productName.includes(query) ||
+                description.includes(query);
+
+            card.style.display = isMatch ? "" : "none";
+
+            if (isMatch) matches++;
+        });
+
+        document.querySelectorAll("main section").forEach(section => {
+            if (!section.querySelector(".product-container")) return;
+
+            const visibleCards = section.querySelectorAll(
+                ".product-card:not([style*='display: none'])"
+            );
+
+            section.style.display = visibleCards.length ? "" : "none";
+        });
+
+        let message = document.getElementById("search-message");
+
+        if (!message) {
+            message = document.createElement("p");
+            message.id = "search-message";
+            message.style.textAlign = "center";
+            message.style.margin = "20px";
+            document.querySelector("main").prepend(message);
+        }
+
+        message.textContent = query && matches === 0
+            ? 'No products found for "' + term + '". Try another search.'
+            : query
+                ? matches + " product(s) found."
+                : "";
+    }
+
+    searchForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const term = searchInput.value.trim();
+        const url = new URL(window.location.href);
+
+        if (term) {
+            url.searchParams.set("search", term);
+        } else {
+            url.searchParams.delete("search");
+        }
+
+        window.history.pushState({}, "", url);
+        searchProducts(term);
+    });
+
+    searchProducts(searchTerm);
+});
+</script>
+
 <script src="js/script.js"></script>
+
 </body>
 </html>
